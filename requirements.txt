@@ -1,0 +1,11 @@
+# Top-level dependencies, pinned to the versions the project was built and tested with.
+# (torch, transformers, numpy, scikit-learn... are installed automatically by sentence-transformers.)
+fastapi==0.165.0
+uvicorn==0.55.0
+langgraph==1.2.24
+mcp==2.3.0
+rank-bm25==0.2.2
+sentence-transformers==6.3.0
+numpy==2.5.5
+httpx==0.29.0
+pytest==9.2.0

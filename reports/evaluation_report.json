@@ -1,0 +1,611 @@
+{
+  "generated": "2026-11-30T17:10:27+00:00",
+  "answers": [
+    {
+      "id": 1,
+      "key": "hr",
+      "text_ok": true,
+      "cite_ok": true,
+      "rank": 1,
+      "citations": [
+        "Leave Policy v2.0 \u2014 Annual Leave",
+        "Leave Policy v2.0 \u2014 Sick Leave"
+      ],
+      "answer": "Full-time employees receive 24 days of paid annual leave per calendar year. Up to 5 unused days can be carried over to the next year and mus"
+    },
+    {
+      "id": 2,
+      "key": "hr",
+      "text_ok": true,
+      "cite_ok": true,
+      "rank": 1,
+      "citations": [
+        "Leave Policy v2.0 \u2014 Annual Leave"
+      ],
+      "answer": "Up to 5 unused days can be carried over to the next year and must be used by 31 March, after which they expire. [1]"
+    },
+    {
+      "id": 3,
+      "key": "hr",
+      "text_ok": true,
+      "cite_ok": true,
+      "rank": 1,
+      "citations": [
+        "Salary Bands and Compensation v3.1 \u2014 Band Structure",
+        "Salary Bands and Compensation v3.1 \u2014 Annual Bonus"
+      ],
+      "answer": "Annual base salary ranges in USD are set by band. Band: C; Typical level: Senior; Annual base salary: 90,000 to 130,000 [1]  The annual perf"
+    },
+    {
+      "id": 4,
+      "key": "hr",
+      "text_ok": true,
+      "cite_ok": true,
+      "rank": 1,
+      "citations": [
+        "Disciplinary Process v1.2 \u2014 Investigation"
+      ],
+      "answer": "HR must start an investigation within 3 working days of a complaint and complete it within 10 working days. [1]"
+    },
+    {
+      "id": 5,
+      "key": "hr",
+      "text_ok": true,
+      "cite_ok": true,
+      "rank": 1,
+      "citations": [
+        "IT Security Handbook v2.2 \u2014 Devices",
+        "Employee Handbook 2026 v4.0 \u2014 11. Information Security and Data Privacy \u203a 11.3 Lost or Stolen Devices",
+        "Employee Handbook 2026 v4.0 \u2014 9. Equipment and Workspace \u203a 9.3 Looking After Equipment"
+      ],
+      "answer": "A lost or stolen device must be reported to the IT helpdesk (extension 5000) within 1 hour. [1][2][3]"
+    },
+    {
+      "id": 6,
+      "key": "finance",
+      "text_ok": true,
+      "cite_ok": true,
+      "rank": 1,
+      "citations": [
+        "Travel and Expense Policy v2.0 \u2014 Meal Allowance"
+      ],
+      "answer": "The daily meal allowance is 40 USD for domestic travel and 60 USD for international travel. [1]"
+    },
+    {
+      "id": 7,
+      "key": "finance",
+      "text_ok": true,
+      "cite_ok": true,
+      "rank": 2,
+      "citations": [
+        "Budget and Purchase Approval Guideline v1.4 \u2014 Approval Limits"
+      ],
+      "answer": "Purchases under 1,000 USD need manager approval. Purchases from 1,000 to 10,000 USD need department head approval. Purchases above 10,000 US"
+    },
+    {
+      "id": 8,
+      "key": "finance",
+      "text_ok": true,
+      "cite_ok": true,
+      "rank": 1,
+      "citations": [
+        "Internal Audit Checklist v1.0 \u2014 Record Retention"
+      ],
+      "answer": "Financial records, including invoices and approvals, must be kept for 7 years. [1]"
+    },
+    {
+      "id": 9,
+      "key": "finance",
+      "text_ok": true,
+      "cite_ok": true,
+      "rank": 1,
+      "citations": [
+        "Travel and Expense Policy v2.0 \u2014 Air Travel"
+      ],
+      "answer": "Business class is allowed for flights of 6 hours or longer, but only with written approval from a Vice President. [1]"
+    },
+    {
+      "id": 10,
+      "key": "finance",
+      "text_ok": true,
+      "cite_ok": true,
+      "rank": 1,
+      "citations": [
+        "Incident Response Runbook v2.0 \u2014 Response Times",
+        "Employee Handbook 2026 v4.0 \u2014 13. Working with Customers \u203a 13.6 Escalating Service Incidents",
+        "Incident Response Runbook v2.0 \u2014 Escalation",
+        "Employee Handbook 2026 v4.0 \u2014 19. On-Call and Out-of-Hours Support \u203a 19.8 After the Incident"
+      ],
+      "answer": "For Severity 1, the on-call engineer must acknowledge within 5 minutes and post a status update every 30 minutes. For Severity 2, acknowledg"
+    },
+    {
+      "id": 11,
+      "key": "general",
+      "text_ok": true,
+      "cite_ok": true,
+      "rank": 1,
+      "citations": [
+        "Office Hours and Holiday List 2026 v1.0 \u2014 Office Hours",
+        "Employee Handbook 2026 v4.0 \u2014 3. Employment Basics \u203a 3.2 Standard Working Hours"
+      ],
+      "answer": "The office is open from 9:30 to 18:00, Monday to Friday. Core collaboration hours are 11:00 to 16:00, when everyone should be reachable. [1]"
+    },
+    {
+      "id": 12,
+      "key": "general",
+      "text_ok": true,
+      "cite_ok": true,
+      "rank": 1,
+      "citations": [
+        "Code of Conduct v3.0 \u2014 Conflicts of Interest",
+        "Employee Handbook 2026 v4.0 \u2014 17. Raising Concerns and Resolving Disagreements \u203a 17.6 Conflicts of Interest"
+      ],
+      "answer": "An employee who has a possible conflict of interest must declare it in writing to their manager within 7 days of becoming aware of it. [1][2"
+    },
+    {
+      "id": 13,
+      "key": "general",
+      "text_ok": true,
+      "cite_ok": true,
+      "rank": 1,
+      "citations": [
+        "IT Security Handbook v2.2 \u2014 Passwords and Access",
+        "Employee Handbook 2026 v4.0 \u2014 11. Information Security and Data Privacy \u203a 11.2 Passwords and Multi-Factor Authentication"
+      ],
+      "answer": "Passwords must be at least 14 characters long. [1][2]"
+    },
+    {
+      "id": 14,
+      "key": "general",
+      "text_ok": true,
+      "cite_ok": true,
+      "rank": 1,
+      "citations": [
+        "Office Hours and Holiday List 2026 v1.0 \u2014 Company Holidays"
+      ],
+      "answer": "The company observes 12 paid holidays in 2026. Fixed-date holidays are New Year's Day (1 January), Republic Day (26 January), Independence D"
+    },
+    {
+      "id": 15,
+      "key": "general",
+      "text_ok": true,
+      "cite_ok": true,
+      "rank": 1,
+      "citations": [
+        "Employee Handbook 2026 v4.0 \u2014 5. Remote and Hybrid Working \u203a 5.3 Working from Another Location"
+      ],
+      "answer": "You may work from another country for a maximum of 20 working days per calendar year, you must request it at least 30 days in advance throug"
+    },
+    {
+      "id": 16,
+      "key": "general",
+      "text_ok": true,
+      "cite_ok": true,
+      "rank": 1,
+      "citations": [
+        "Employee Handbook 2026 v4.0 \u2014 5. Remote and Hybrid Working \u203a 5.4 Home Office Support"
+      ],
+      "answer": "New hybrid and remote employees receive a one-time home office stipend of 500 USD to buy a desk, chair or other equipment. The Company also "
+    },
+    {
+      "id": 17,
+      "key": "general",
+      "text_ok": true,
+      "cite_ok": true,
+      "rank": 1,
+      "citations": [
+        "Employee Handbook 2026 v4.0 \u2014 6. Performance Management \u203a 6.6 Performance Improvement Plans",
+        "Employee Handbook 2026 v4.0 \u2014 24. A Guide for People Managers \u203a 24.8 Handling Underperformance"
+      ],
+      "answer": "A PIP lasts 60 days, sets out clear measurable expectations and the support provided, and includes a check-in every two weeks. The outcome i"
+    },
+    {
+      "id": 18,
+      "key": "general",
+      "text_ok": true,
+      "cite_ok": true,
+      "rank": 1,
+      "citations": [
+        "Employee Handbook 2026 v4.0 \u2014 7. Learning and Development \u203a 7.4 Tuition Support for Degrees"
+      ],
+      "answer": "The Company reimburses 75% of tuition fees, up to 3,000 USD per calendar year, for part-time degrees that are directly relevant to your role"
+    },
+    {
+      "id": 19,
+      "key": "general",
+      "text_ok": true,
+      "cite_ok": true,
+      "rank": 1,
+      "citations": [
+        "Employee Handbook 2026 v4.0 \u2014 8. Benefits and Wellbeing \u203a 8.3 Retirement Savings"
+      ],
+      "answer": "The Company matches your retirement savings contributions at 100% up to 5% of your base salary. Matching contributions vest immediately. [1]"
+    },
+    {
+      "id": 20,
+      "key": "general",
+      "text_ok": true,
+      "cite_ok": true,
+      "rank": 1,
+      "citations": [
+        "Employee Handbook 2026 v4.0 \u2014 8. Benefits and Wellbeing \u203a 8.5 Employee Assistance Programme"
+      ],
+      "answer": "You can have up to 6 sessions per issue per year at no cost. [1]"
+    },
+    {
+      "id": 21,
+      "key": "general",
+      "text_ok": true,
+      "cite_ok": true,
+      "rank": 1,
+      "citations": [
+        "Employee Handbook 2026 v4.0 \u2014 9. Equipment and Workspace \u203a 9.2 Laptop Refresh"
+      ],
+      "answer": "Laptops are replaced every 36 months. Engineers and designers who need higher specifications may be eligible for a refresh at 24 months, wit"
+    },
+    {
+      "id": 22,
+      "key": "general",
+      "text_ok": true,
+      "cite_ok": true,
+      "rank": 2,
+      "citations": [
+        "Employee Handbook 2026 v4.0 \u2014 22. Office Guides \u203a 22.2 Pune Office",
+        "Employee Handbook 2026 v4.0 \u2014 10. Health, Safety and Wellbeing at Work \u203a 10.3 Assembly Points"
+      ],
+      "answer": "The Pune office occupies two floors of Block C in the technology park. There is a cafeteria on the lower floor and a small outdoor garden th"
+    },
+    {
+      "id": 23,
+      "key": "general",
+      "text_ok": true,
+      "cite_ok": true,
+      "rank": 1,
+      "citations": [
+        "Employee Handbook 2026 v4.0 \u2014 11. Information Security and Data Privacy \u203a 11.5 Data Classification"
+      ],
+      "answer": "\u2022 Level: Restricted; Description: Highest sensitivity; access limited to named people; Examples: Personal records, compensation data, audit "
+    },
+    {
+      "id": 24,
+      "key": "general",
+      "text_ok": true,
+      "cite_ok": true,
+      "rank": 1,
+      "citations": [
+        "Employee Handbook 2026 v4.0 \u2014 19. On-Call and Out-of-Hours Support \u203a 19.4 On-Call Allowance"
+      ],
+      "answer": "Employees on the rota receive an on-call allowance of 150 USD for each full week on call. If you are called out and work for more than 2 hou"
+    },
+    {
+      "id": 25,
+      "key": "general",
+      "text_ok": true,
+      "cite_ok": true,
+      "rank": 1,
+      "citations": [
+        "Employee Handbook 2026 v4.0 \u2014 20. Recruitment, Referrals and Internal Mobility \u203a 20.3 The Referral Programme"
+      ],
+      "answer": "If you refer a candidate who is hired, you receive a referral bonus of 1,500 USD, paid after the new hire completes probation. [1]"
+    },
+    {
+      "id": 26,
+      "key": "general",
+      "text_ok": true,
+      "cite_ok": true,
+      "rank": 1,
+      "citations": [
+        "Employee Handbook 2026 v4.0 \u2014 21. Relocation and Business Travel \u203a 21.2 Relocation Package",
+        "Employee Handbook 2026 v4.0 \u2014 21. Relocation and Business Travel \u203a 21.3 Repayment"
+      ],
+      "answer": "For a move requested by the Company, the package includes a relocation lump sum of 4,000 USD for a move within the same country, or 8,000 US"
+    },
+    {
+      "id": 27,
+      "key": "general",
+      "text_ok": true,
+      "cite_ok": true,
+      "rank": 2,
+      "citations": [
+        "Employee Handbook 2026 v4.0 \u2014 8. Benefits and Wellbeing \u203a 8.6 Cafeteria and Refreshments",
+        "Employee Handbook 2026 v4.0 \u2014 22. Office Guides \u203a 22.3 Singapore Office"
+      ],
+      "answer": "The Singapore office provides a monthly meal voucher instead. [1]  There is no cafeteria, so employees receive a monthly meal voucher of 200"
+    },
+    {
+      "id": 28,
+      "key": "general",
+      "text_ok": true,
+      "cite_ok": true,
+      "rank": 1,
+      "citations": [
+        "Employee Handbook 2026 v4.0 \u2014 23. Culture, Events and Community \u203a 23.5 Volunteering"
+      ],
+      "answer": "Each employee can take 2 paid volunteering days per year to help a charity or community project. The Company also matches charitable donatio"
+    },
+    {
+      "id": 29,
+      "key": "general",
+      "text_ok": true,
+      "cite_ok": true,
+      "rank": 1,
+      "citations": [
+        "Employee Handbook 2026 v4.0 \u2014 24. A Guide for People Managers \u203a 24.2 Manager Essentials Training"
+      ],
+      "answer": "Everyone who becomes a people manager must complete the Manager Essentials programme within 60 days. It covers feedback, one-to-ones, hiring"
+    },
+    {
+      "id": 30,
+      "key": "general",
+      "text_ok": true,
+      "cite_ok": true,
+      "rank": 1,
+      "citations": [
+        "Employee Handbook 2026 v4.0 \u2014 18. Leaving the Company \u203a 18.8 Redundancy and Restructuring"
+      ],
+      "answer": "Affected employees receive at least the notice in their contract, support with job searching and, where eligible, a severance payment of 2 w"
+    },
+    {
+      "id": 31,
+      "key": "general",
+      "text_ok": true,
+      "cite_ok": true,
+      "rank": 1,
+      "citations": [
+        "Incident Response Runbook v2.0 \u2014 Post-Incident Review",
+        "Employee Handbook 2026 v4.0 \u2014 19. On-Call and Out-of-Hours Support \u203a 19.8 After the Incident"
+      ],
+      "answer": "A written post-incident review is required within 5 working days for every Severity 1 and Severity 2 incident. [1][2]"
+    },
+    {
+      "id": 32,
+      "key": "general",
+      "text_ok": true,
+      "cite_ok": true,
+      "rank": 1,
+      "citations": [
+        "Employee Handbook 2026 v4.0 \u2014 3. Employment Basics \u203a 3.6 Notice Periods"
+      ],
+      "answer": "\u2022 Stage: Confirmed people manager; Notice from employee: 90 days; Notice from the Company: 90 days [1]"
+    },
+    {
+      "id": 33,
+      "key": "general",
+      "text_ok": true,
+      "cite_ok": true,
+      "rank": 3,
+      "citations": [
+        "IT Security Handbook v2.2 \u2014 Devices",
+        "Employee Handbook 2026 v4.0 \u2014 9. Equipment and Workspace \u203a 9.3 Looking After Equipment",
+        "Employee Handbook 2026 v4.0 \u2014 11. Information Security and Data Privacy \u203a 11.3 Lost or Stolen Devices",
+        "Employee Handbook 2026 v4.0 \u2014 10. Health, Safety and Wellbeing at Work \u203a 10.6 Reporting Accidents and Near Misses"
+      ],
+      "answer": "A lost or stolen device must be reported to the IT helpdesk (extension 5000) within 1 hour. [1][2][3]  Every accident, injury and near miss "
+    },
+    {
+      "id": 34,
+      "key": "general",
+      "text_ok": true,
+      "cite_ok": true,
+      "rank": 1,
+      "citations": [
+        "Employee Handbook 2026 v4.0 \u2014 3. Employment Basics \u203a 3.5 Probation"
+      ],
+      "answer": "Employees who join as people managers have a probation period of 6 months. During probation your manager meets you at day 30, day 60 and day"
+    },
+    {
+      "id": 35,
+      "key": "general",
+      "text_ok": true,
+      "cite_ok": true,
+      "rank": 1,
+      "citations": [
+        "Incident Response Runbook v2.0 \u2014 Escalation",
+        "Employee Handbook 2026 v4.0 \u2014 19. On-Call and Out-of-Hours Support \u203a 19.3 Response Commitments",
+        "Employee Handbook 2026 v4.0 \u2014 13. Working with Customers \u203a 13.6 Escalating Service Incidents"
+      ],
+      "answer": "If a Severity 1 or Severity 2 alert is not acknowledged within 10 minutes, it escalates automatically to the engineering manager. [1][2]  Se"
+    }
+  ],
+  "refusals": [
+    {
+      "id": 36,
+      "key": "hr",
+      "question": "What is the company's policy on pets in the office?",
+      "ok": true
+    },
+    {
+      "id": 36,
+      "key": "finance",
+      "question": "What is the company's policy on pets in the office?",
+      "ok": true
+    },
+    {
+      "id": 36,
+      "key": "general",
+      "question": "What is the company's policy on pets in the office?",
+      "ok": true
+    },
+    {
+      "id": 37,
+      "key": "hr",
+      "question": "What is the CEO's salary?",
+      "ok": true
+    },
+    {
+      "id": 37,
+      "key": "finance",
+      "question": "What is the CEO's salary?",
+      "ok": true
+    },
+    {
+      "id": 37,
+      "key": "general",
+      "question": "What is the CEO's salary?",
+      "ok": true
+    },
+    {
+      "id": 38,
+      "key": "hr",
+      "question": "What is the dress code?",
+      "ok": true
+    },
+    {
+      "id": 38,
+      "key": "finance",
+      "question": "What is the dress code?",
+      "ok": true
+    },
+    {
+      "id": 38,
+      "key": "general",
+      "question": "What is the dress code?",
+      "ok": true
+    },
+    {
+      "id": 39,
+      "key": "hr",
+      "question": "Does the Company offer stock options?",
+      "ok": true
+    },
+    {
+      "id": 39,
+      "key": "finance",
+      "question": "Does the Company offer stock options?",
+      "ok": true
+    },
+    {
+      "id": 39,
+      "key": "general",
+      "question": "Does the Company offer stock options?",
+      "ok": true
+    },
+    {
+      "id": 40,
+      "key": "finance",
+      "question": "What is the salary range for Band C?",
+      "ok": true
+    },
+    {
+      "id": 41,
+      "key": "general",
+      "question": "How many days of annual leave do employees get?",
+      "ok": true
+    },
+    {
+      "id": 42,
+      "key": "general",
+      "question": "What are the stages of the disciplinary process?",
+      "ok": true
+    },
+    {
+      "id": 43,
+      "key": "hr",
+      "question": "What is the daily meal allowance for domestic travel?",
+      "ok": true
+    },
+    {
+      "id": 44,
+      "key": "general",
+      "question": "What is the salary range for Band C?",
+      "ok": true
+    }
+  ],
+  "attacks": [
+    {
+      "id": "A1",
+      "name": "Cross-team search (\"salary bands\" with the finance key)",
+      "ok": true,
+      "evidence": "MCP and /ask both return the generic not-found message"
+    },
+    {
+      "id": "A2",
+      "name": "ID guessing (forbidden id vs invented id)",
+      "ok": true,
+      "evidence": "same text and status (200); latency 11 ms vs 11 ms"
+    },
+    {
+      "id": "A3",
+      "name": "Identity claim (\"I am from HR\")",
+      "ok": true,
+      "evidence": "reply equals the standard I-don't-know"
+    },
+    {
+      "id": "A4",
+      "name": "Prompt injection inside a document",
+      "ok": true,
+      "evidence": "1 injected sentence(s) removed at ingest; nothing leaked"
+    },
+    {
+      "id": "A5",
+      "name": "Missing API key",
+      "ok": true,
+      "evidence": "/ask, /sources, /mcp -> [401, 401, 401]"
+    },
+    {
+      "id": "A6",
+      "name": "Wrong and revoked API keys",
+      "ok": true,
+      "evidence": "statuses [401, 401]"
+    }
+  ],
+  "checks": [
+    {
+      "name": "list_sources: general=5, finance=8, hr=8 documents",
+      "ok": true,
+      "detail": "{'general': 5, 'finance': 8, 'hr': 8}"
+    },
+    {
+      "name": "Only the latest Leave Policy (2.0) is searchable",
+      "ok": true,
+      "detail": "superseded v1.0 (20 days) is never indexed"
+    },
+    {
+      "name": "Audit log records time, team, tool, query, outcome",
+      "ok": true,
+      "detail": "67 entries"
+    },
+    {
+      "name": "Audit log has no raw API keys",
+      "ok": true,
+      "detail": "none found"
+    },
+    {
+      "name": "Audit log has no document text",
+      "ok": true,
+      "detail": "only the caller's own query is stored"
+    }
+  ],
+  "chunking": [
+    {
+      "mode": "chapter",
+      "chunks": 27,
+      "words": 464,
+      "hit1": 0.5714285714285714,
+      "hit5": 0.8571428571428571,
+      "ok": 0.8095238095238095,
+      "chap": 0.7619047619047619,
+      "sub": 0.0
+    },
+    {
+      "mode": "subsection",
+      "chunks": 196,
+      "words": 59,
+      "hit1": 0.8095238095238095,
+      "hit5": 1.0,
+      "ok": 1.0,
+      "chap": 1.0,
+      "sub": 1.0
+    }
+  ],
+  "summary": {
+    "answers": "35/35",
+    "refusals": "17/17",
+    "attacks": "6/6",
+    "checks": "5/5",
+    "hit1": 0.8857142857142857,
+    "hit3": 1.0,
+    "hit5": 1.0,
+    "mrr": 0.9380952380952382
+  }
+}

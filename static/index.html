@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Secure Knowledge Assistant</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <h1>Secure Knowledge Assistant</h1>
+      <p>Answers with citations, only from documents your team may see.</p>
+    </header>
+
+    <main class="layout">
+      <!-- Left column: who am I + which documents can I see -->
+      <aside class="panel" aria-label="Access">
+        <h2>1. Sign in with an API key</h2>
+        <p class="hint">The server derives your team from the key. The question can never change it.</p>
+        <label for="apiKey">API key</label>
+        <input id="apiKey" type="password" autocomplete="off" placeholder="paste a key or pick a demo key" />
+        <div class="chips" id="demoKeys" aria-label="Demo keys"></div>
+        <button id="connect" type="button">Connect and list my documents</button>
+        <p id="who" class="status" role="status"></p>
+
+        <h2>Documents you can search</h2>
+        <ul id="sources" class="sources"></ul>
+      </aside>
+
+      <!-- Right column: ask a question -->
+      <section class="panel main" aria-label="Ask">
+        <h2>2. Ask a question</h2>
+        <form id="askForm">
+          <textarea id="question" rows="3" maxlength="500" placeholder="e.g. How many days of annual leave do employees get?"></textarea>
+          <div class="row">
+            <button id="askBtn" type="submit">Ask</button>
+            <span id="busy" class="hint" hidden>Thinking…</span>
+          </div>
+        </form>
+        <div class="chips" id="samples" aria-label="Sample questions"></div>
+
+        <div id="result" hidden>
+          <div class="result-head">
+            <h2>Answer</h2>
+            <span id="badge" class="badge"></span>
+          </div>
+          <div id="answer" class="answer"></div>
+
+          <h3>Citations</h3>
+          <ol id="citations" class="citations"></ol>
+
+          <h3>How the agent got there</h3>
+          <p class="hint">Each step is a node of the LangGraph agent.</p>
+          <ol id="trace" class="trace"></ol>
+        </div>
+        <p id="error" class="error" role="alert" hidden></p>
+      </section>
+
+      <!-- Other API endpoints, one click away -->
+      <section class="panel wide" aria-label="API explorer">
+        <h2>3. Other API endpoints</h2>
+        <p class="hint">Buttons call the endpoint with the key entered on the left and show the JSON reply.</p>
+        <div class="chips">
+          <button type="button" class="chip" data-call="GET /health">GET /health</button>
+          <button type="button" class="chip" data-call="GET /sources">GET /sources</button>
+          <button type="button" class="chip" data-call="GET /audit?limit=10">GET /audit</button>
+          <a class="chip link" href="/docs" target="_blank" rel="noopener">Swagger UI /docs</a>
+          <a class="chip link" href="/redoc" target="_blank" rel="noopener">ReDoc /redoc</a>
+          <a class="chip link" href="/openapi.json" target="_blank" rel="noopener">openapi.json</a>
+        </div>
+        <p class="hint">
+          <code>POST /ask</code> is the form above. <code>POST /mcp</code> is the MCP endpoint (JSON-RPC, same
+          <code>x-api-key</code> header; see the README).
+        </p>
+        <pre id="apiOut" class="api-out" hidden></pre>
+      </section>
+
+      <!-- Audit log of this team -->
+      <section class="panel wide" aria-label="Activity log">
+        <div class="result-head">
+          <h2>4. Activity log (your team)</h2>
+          <button type="button" id="refreshLog" class="chip">Refresh</button>
+        </div>
+        <p class="hint">Every call is logged: time, team, tool, query, outcome. Raw keys and document text are never stored.</p>
+        <div class="table-wrap">
+          <table class="log">
+            <thead><tr><th>Time (UTC)</th><th>Team</th><th>Tool</th><th>Query</th><th>Outcome</th><th>HTTP</th></tr></thead>
+            <tbody id="logRows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">Demo UI. Every call is audit-logged (time, team, tool, query, outcome), never raw keys.</footer>
+    <script src="app.js"></script>
+  </body>
+</html>

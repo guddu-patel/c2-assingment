@@ -1,0 +1,535 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Secure Knowledge Assistant API",
+    "description": "\nPermission-aware question answering over company documents. Every answer cites **document and section**; if the\ndocuments do not contain the answer (or your team may not read it) the reply is one fixed *\"I don't know\"* message.\n\n**Authentication.** Click **Authorize** and enter an API key (sent as the `x-api-key` header; `Authorization: Bearer <key>`\nalso works). The caller's team always comes from the key, never from the question. Missing, wrong and revoked keys all\nreturn the same `401`. Demo keys: `hr_key`, `finance_key`, `general_key` (and `revoked_key`, which is always rejected).\n\n**MCP.** `POST /mcp` speaks MCP over Streamable HTTP (JSON-RPC) with the same header. Tools: `search_knowledge`,\n`get_document_section`, `list_sources`. It is a protocol endpoint, so it is not listed below.\n\n**Audit log.** Every call is logged (time, team, tool, query, outcome) without raw keys or document text.\n",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Liveness probe (no key needed)",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ask": {
+      "post": {
+        "tags": [
+          "knowledge"
+        ],
+        "summary": "Ask a question; get an answer with citations",
+        "operationId": "ask_ask_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "question": {
+                    "type": "string",
+                    "maxLength": 500,
+                    "minLength": 1,
+                    "title": "Question",
+                    "examples": [
+                      "How many days of annual leave do employees get?"
+                    ]
+                  }
+                },
+                "type": "object",
+                "required": [
+                  "question"
+                ],
+                "title": "AskRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AskResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, wrong or revoked API key (always the same reply)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing or too long `question`, or invalid JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/sources": {
+      "get": {
+        "tags": [
+          "knowledge"
+        ],
+        "summary": "Documents your key may read",
+        "operationId": "sources_sources_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SourcesResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, wrong or revoked API key (always the same reply)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/audit": {
+      "get": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Recent audit-log entries of YOUR team",
+        "description": "Newest first. A caller only ever sees entries written by its own team, never another team's activity.",
+        "operationId": "audit_log_audit_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, wrong or revoked API key (always the same reply)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AskResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "'answered' or 'refused'"
+          },
+          "answer": {
+            "type": "string",
+            "title": "Answer",
+            "description": "Quoted answer with [n] markers, or the fixed \"I don't know\" message"
+          },
+          "citations": {
+            "items": {
+              "$ref": "#/components/schemas/Citation"
+            },
+            "type": "array",
+            "title": "Citations"
+          },
+          "route": {
+            "type": "string",
+            "title": "Route"
+          },
+          "mode": {
+            "type": "string",
+            "title": "Mode",
+            "description": "'extractive' (default) or 'llm'"
+          },
+          "trace": {
+            "items": {
+              "$ref": "#/components/schemas/TraceStep"
+            },
+            "type": "array",
+            "title": "Trace"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "answer",
+          "citations",
+          "route",
+          "mode",
+          "trace"
+        ],
+        "title": "AskResponse"
+      },
+      "AuditEntry": {
+        "properties": {
+          "ts": {
+            "type": "string",
+            "title": "Ts"
+          },
+          "team": {
+            "type": "string",
+            "title": "Team"
+          },
+          "key_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Key Id"
+          },
+          "tool": {
+            "type": "string",
+            "title": "Tool",
+            "description": "ask | search_knowledge | get_document_section | list_sources | audit | mcp"
+          },
+          "query": {
+            "type": "string",
+            "title": "Query",
+            "description": "The caller's own query, with anything key-like redacted"
+          },
+          "outcome": {
+            "type": "string",
+            "title": "Outcome",
+            "description": "answered | refused | ok | not_found | unauthorized | bad_request | error"
+          },
+          "results": {
+            "type": "integer",
+            "title": "Results"
+          },
+          "status": {
+            "type": "integer",
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ts",
+          "team",
+          "key_id",
+          "tool",
+          "query",
+          "outcome",
+          "results",
+          "status"
+        ],
+        "title": "AuditEntry"
+      },
+      "AuditResponse": {
+        "properties": {
+          "team": {
+            "type": "string",
+            "title": "Team"
+          },
+          "entries": {
+            "items": {
+              "$ref": "#/components/schemas/AuditEntry"
+            },
+            "type": "array",
+            "title": "Entries"
+          }
+        },
+        "type": "object",
+        "required": [
+          "team",
+          "entries"
+        ],
+        "title": "AuditResponse"
+      },
+      "Citation": {
+        "properties": {
+          "n": {
+            "type": "integer",
+            "title": "N",
+            "description": "Number used in the answer text, e.g. [1]"
+          },
+          "doc_id": {
+            "type": "string",
+            "title": "Doc Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "date": {
+            "type": "string",
+            "title": "Date"
+          },
+          "section_id": {
+            "type": "string",
+            "title": "Section Id"
+          },
+          "section": {
+            "type": "string",
+            "title": "Section"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label",
+            "description": "Human readable: 'Leave Policy v2.0 \u2014 Annual Leave'"
+          }
+        },
+        "type": "object",
+        "required": [
+          "n",
+          "doc_id",
+          "title",
+          "version",
+          "date",
+          "section_id",
+          "section",
+          "label"
+        ],
+        "title": "Citation"
+      },
+      "Error": {
+        "properties": {
+          "error": {
+            "type": "string",
+            "title": "Error"
+          }
+        },
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "title": "Error"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "default": "ok"
+          }
+        },
+        "type": "object",
+        "title": "HealthResponse"
+      },
+      "Source": {
+        "properties": {
+          "doc_id": {
+            "type": "string",
+            "title": "Doc Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "team": {
+            "type": "string",
+            "title": "Team"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "date": {
+            "type": "string",
+            "title": "Date"
+          },
+          "section_count": {
+            "type": "integer",
+            "title": "Section Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "doc_id",
+          "title",
+          "team",
+          "version",
+          "date",
+          "section_count"
+        ],
+        "title": "Source"
+      },
+      "SourcesResponse": {
+        "properties": {
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/Source"
+            },
+            "type": "array",
+            "title": "Sources"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sources"
+        ],
+        "title": "SourcesResponse"
+      },
+      "TraceStep": {
+        "properties": {
+          "node": {
+            "type": "string",
+            "title": "Node",
+            "description": "LangGraph node: route, retrieve, grade, rewrite, answer, refuse ..."
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "node",
+          "detail"
+        ],
+        "title": "TraceStep"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    },
+    "securitySchemes": {
+      "APIKeyHeader": {
+        "type": "apiKey",
+        "description": "API key. Demo keys: hr_key, finance_key, general_key",
+        "in": "header",
+        "name": "x-api-key"
+      }
+    }
+  }
+}

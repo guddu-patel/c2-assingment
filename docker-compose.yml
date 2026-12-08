@@ -1,0 +1,21 @@
+services:
+  knowledge-assistant:
+    build: .
+    image: secure-knowledge-assistant-py:1.0.0
+    ports:
+      - "8000:8000"
+    environment:
+      # Optional free LLM (default off; the app works fully without it):
+      #   LLM_PROVIDER=groq   + GROQ_API_KEY from YOUR shell / .env (never commit it)
+      #   LLM_PROVIDER=ollama + a local Ollama server
+      LLM_PROVIDER: "${LLM_PROVIDER:-none}"
+      GROQ_API_KEY: "${GROQ_API_KEY:-}"
+      LLM_MODEL: "${LLM_MODEL:-}"
+      # Extra Host names allowed to call /mcp (localhost always works):
+      ALLOWED_HOSTS: "${ALLOWED_HOSTS:-}"
+    volumes:
+      - ./logs:/app/logs # keep the audit log on the host
+      # Replace the sample documents / key registry (read-only):
+      # - ./data/docs:/app/data/docs:ro
+      # - ./config/api_keys.json:/app/config/api_keys.json:ro
+    restart: unless-stopped
